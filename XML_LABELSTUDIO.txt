@@ -1,0 +1,86 @@
+<View style="display: flex; align-items: flex-start; gap: 16px;">
+
+  <!-- IZQUIERDA: herramientas + imagen -->
+  <View style="display:flex;align-items:start;gap:8px;flex-direction:column-reverse">
+
+    <Image name="img" value="$image" zoom="true" zoomControl="true" rotateControl="true"/>
+
+    <!-- SALIDA DE SAM: máscaras -->
+    <BrushLabels name="tag" toName="img">
+      <Label value="Poaceae" background="#1D4ED8"/>
+      <Label value="Hoja ancha" background="#2563EB"/>
+      <Label value="Cyperaceae" background="#1E40AF"/>
+      <Label value="Commelinaceae" background="#1E3A8A"/>
+    </BrushLabels>
+
+    <!-- ENTRADA INTERACTIVA PARA SAM: puntos -->
+    <KeyPointLabels name="kp" toName="img" smart="true">
+      <Label value="Poaceae" background="#1D4ED8" showInline="true"/>
+      <Label value="Hoja ancha" background="#2563EB" showInline="true"/>
+      <Label value="Cyperaceae" background="#1E40AF" showInline="true"/>
+      <Label value="Commelinaceae" background="#1E3A8A" showInline="true"/>
+    </KeyPointLabels>
+
+    <!-- ENTRADA INTERACTIVA PARA SAM: cajas -->
+    <RectangleLabels name="bbox" toName="img" smart="true" showInline="true">
+      <Label value="Poaceae" background="#1D4ED8" showInline="true"/>
+      <Label value="Hoja ancha" background="#2563EB" showInline="true"/>
+      <Label value="Cyperaceae" background="#1E40AF" showInline="true"/>
+      <Label value="Commelinaceae" background="#1E3A8A" showInline="true"/>
+    </RectangleLabels>
+
+  </View>
+
+  <!-- DERECHA: taxonomía, fenología y notas por región -->
+  <View style="flex: 30%; max-height: 90vh; overflow: auto; padding-left: 16px; border-left: 1px solid #d1d5db;">
+
+    <Header value="Especie por región" size="4"/>
+
+    <Taxonomy name="weed_species" toName="img" perRegion="true" leafsOnly="true" showFullPath="true">
+
+      <Choice value="Poaceae">
+        <Choice value="Eleusine indica"/>
+        <Choice value="Digitaria sanguinalis"/>
+        <Choice value="Rottboellia cochinchinensis"/>
+        <Choice value="Otra Poaceae"/>
+      </Choice>
+
+      <Choice value="Cyperaceae">
+        <Choice value="Cyperus rotundus"/>
+        <Choice value="Kyllinga brevifolia"/>
+        <Choice value="Otra Cyperaceae"/>
+      </Choice>
+
+      <Choice value="Hoja ancha">
+        <Choice value="Ageratum conyzoides"/>
+        <Choice value="Bidens pilosa"/>
+        <Choice value="Otra hoja ancha"/>
+      </Choice>
+
+      <Choice value="Commelinaceae">
+        <Choice value="Commelina diffusa"/>
+        <Choice value="Commelina benghalensis"/>
+        <Choice value="Otra Commelinaceae"/>
+      </Choice>
+    </Taxonomy>
+
+    <Header value="Fenología de la maleza" size="4"/>
+
+    <Taxonomy name="weed_pheno" toName="img" perRegion="true" leafsOnly="true" showFullPath="true">
+
+      <Choice value="Emergencia"/>
+      <Choice value="Plántula"/>
+      <Choice value="Vegetativo">
+        <Choice value="1 a 3 hojas"/>
+        <Choice value="3 a 6 hojas"/>
+        <Choice value="6 a 12 hojas"/>
+      </Choice>
+      <Choice value="Floración"/>
+    </Taxonomy>
+
+    <Header value="Nota taxonómica" size="5"/>
+
+    <TextArea name="species_note" toName="img" perRegion="true" editable="true" rows="2" displayMode="region-list" placeholder="Observación taxonómica / duda / confirmación de campo" maxSubmissions="1"/>
+
+  </View>
+</View>

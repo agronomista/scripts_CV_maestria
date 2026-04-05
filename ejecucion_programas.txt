@@ -1,0 +1,18 @@
+
+
+Anaconda
+cd C:\Users\antonio\label-studio-ml-backend\label_studio_ml\examples\segment_anything_model
+set LABEL_STUDIO_HOST=http://localhost:8080
+set LABEL_STUDIO_ACCESS_TOKEN=7b737c7f555c20379577701bef20eb3ce9edd856
+python _wsgi.py
+
+
+PowerShell
+dockerps
+docker start brave_bardeen
+http://localhost:8080
+
+
+
+
+7b737c7f555c20379577701bef20eb3ce9edd856
